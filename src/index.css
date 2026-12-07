@@ -1,21 +1,103 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
+/* TrustMesh global design tokens */
+
+:root {
+  color-scheme: light;
+
+  --tm-forest: #254638;
+  --tm-forest-hover: #19382B;
+  --tm-ivory: #FAF9F5;
+
+  --tm-brass: #B49A67;
+  --tm-brass-text: #80632F;
+
+  --tm-charcoal: #292D27;
+  --tm-muted: #62685E;
+  --tm-sage: #DDE5DA;
+  --tm-border: #DEDCD4;
+  --tm-white: #FFFFFF;
+
+  --tm-font-body:
+    Inter, "Segoe UI", system-ui, sans-serif;
+
+  --tm-font-editorial:
+    "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --tm-font-mono:
+    "JetBrains Mono", Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f1f5f9;
-  color: #0f172a;
-  font-family: Inter, "Segoe UI", sans-serif;
+
+  background: var(--tm-ivory);
+  color: var(--tm-charcoal);
+
+  font-family: var(--tm-font-body);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-button, input, select {
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
   font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.font-serif {
+  font-family: var(--tm-font-editorial);
+}
+
+.font-mono {
+  font-family: var(--tm-font-mono);
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--tm-sage);
+  color: var(--tm-forest);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tm-forest);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
